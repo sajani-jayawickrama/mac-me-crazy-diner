@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // true when the record is a guest record or belongs to the sender
+    function ownUid() {
+      return request.resource.data.uid == null
+        || (request.auth != null && request.resource.data.uid == request.auth.uid);
+    }
+
+    function isMine() {
+      return request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    function text(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.role == 'customer';
+      // customers can't change their own role
+      allow update: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
+    }
+
+    match /reservations/{id} {
+      allow create: if ownUid()
+        && request.resource.data.keys().hasOnly(['name','guests','date','time','request','status','uid','createdAt'])
+        && text(request.resource.data.name, 80)
+        && text(request.resource.data.guests, 20)
+        && text(request.resource.data.date, 10)
+        && text(request.resource.data.time, 10)
+        && text(request.resource.data.request, 30)
+        && request.resource.data.status == 'pending';
+      allow read: if isMine();
+    }
+
+    match /orders/{id} {
+      allow create: if ownUid()
+        && request.resource.data.keys().hasOnly(['name','phone','items','total','status','uid','createdAt'])
+        && text(request.resource.data.name, 80)
+        && text(request.resource.data.phone, 20)
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 20
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.status == 'pending';
+      allow read: if isMine();
+    }
+
+    match /messages/{id} {
+      allow create: if ownUid()
+        && request.resource.data.keys().hasOnly(['name','email','message','uid','createdAt'])
+        && text(request.resource.data.name, 80)
+        && text(request.resource.data.email, 120)
+        && text(request.resource.data.message, 2000);
+    }
+  }
+}

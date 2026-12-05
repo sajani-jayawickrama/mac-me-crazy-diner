@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mac Me Crazy Diner — Modern Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">OPEN DAILY · LUNCH 11:30–3:00 · DINNER 6:00–10:30</div>
+
+<header class="site-header">
+  <a class="brand" href="#home"><span>MAC ME</span><b>CRAZY</b><small>DINER</small></a>
+    <nav id="mainNav">
+    <a href="#home">Home</a><a href="#story">Our Story</a><a href="#menu">Menu</a>
+    <a href="#reservation">Reservation</a><a href="#contact">Contact</a>
+    <a href="#signin" class="signin-link" id="authLink">Sign In</a>
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="cart-link" id="cartOpen">Cart <span id="cartCount">0</span></button>
+    <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="kicker">COLOMBO · SRI LANKA</p>
+    <h1>Big flavours.<br><em>Crazy good.</em></h1>
+    <p>Comfort food with a global twist, served in a warm, modern diner made for long conversations and unforgettable nights.</p>
+    <div class="hero-actions"><a class="btn gold" href="#menu">Explore the menu</a><a class="btn light" href="#reservation">Reserve a table</a></div>
+  </div>
+
+</section>
+
+<section class="intro section container" id="story">
+  <div class="intro-art"><div class="circle"></div></div>
+  <div class="intro-copy"><p class="kicker">THE MAC ME CRAZY WAY</p><h2>Made for people who <em>love food.</em></h2>
+  <p>We took the energy of a classic diner and gave it a fresh, international soul. From Japanese comfort bowls to Italian favourites and Sri Lankan-inspired plates, our menu is all about flavour without the fuss.</p>
+  <a class="underlink" href="#menu">See what's cooking →</a></div>
+</section>
+
+<section class="menu-section section" id="menu">
+  <div class="container">
+    <div class="section-head"><div><p class="kicker">THE MENU</p><h2>Pick your <em>mood.</em></h2></div></div>
+    <div class="filters">
+      <button type="button" class="filter active" data-filter="all">All</button>
+      <button type="button" class="filter" data-filter="japanese">Japanese</button>
+      <button type="button" class="filter" data-filter="italian">Italian</button>
+      <button type="button" class="filter" data-filter="indian">Indian</button>
+      <button type="button" class="filter" data-filter="snacks">Snacks</button>
+      <button type="button" class="filter" data-filter="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <article class="dish-card" data-category="japanese">
+        <div class="dish-photo"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="Chicken Ramen"></div>
+        <div class="dish-body"><div><span class="dish-category">Japanese</span><h3>Chicken Ramen</h3></div><strong>Rs. 1200</strong></div>
+        <button type="button" class="add-cart" data-name="Chicken Ramen" data-price="1200">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="japanese">
+        <div class="dish-photo"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=85" alt="Gyoza"></div>
+        <div class="dish-body"><div><span class="dish-category">Japanese</span><h3>Gyoza</h3></div><strong>Rs. 1500</strong></div>
+        <button type="button" class="add-cart" data-name="Gyoza" data-price="1500">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="japanese">
+        <div class="dish-photo"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=85" alt="Sushi Rolls"></div>
+        <div class="dish-body"><div><span class="dish-category">Japanese</span><h3>Sushi Rolls</h3></div><strong>Rs. 1400</strong></div>
+        <button type="button" class="add-cart" data-name="Sushi Rolls" data-price="1400">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="italian">
+        <div class="dish-photo"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85" alt="Margherita Pizza"></div>
+        <div class="dish-body"><div><span class="dish-category">Italian</span><h3>Margherita Pizza</h3></div><strong>Rs. 1600</strong></div>
+        <button type="button" class="add-cart" data-name="Margherita Pizza" data-price="1600">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="italian">
+        <div class="dish-photo"><img src="https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?auto=format&fit=crop&w=900&q=85" alt="Spaghetti Bolognese"></div>
+        <div class="dish-body"><div><span class="dish-category">Italian</span><h3>Spaghetti Bolognese</h3></div><strong>Rs. 1700</strong></div>
+        <button type="button" class="add-cart" data-name="Spaghetti Bolognese" data-price="1700">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="italian">
+        <div class="dish-photo"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=85" alt="Creamy Alfredo Pasta"></div>
+        <div class="dish-body"><div><span class="dish-category">Italian</span><h3>Creamy Alfredo Pasta</h3></div><strong>Rs. 1800</strong></div>
+        <button type="button" class="add-cart" data-name="Creamy Alfredo Pasta" data-price="1800">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="indian">
+        <div class="dish-photo"><img src="https://media.istockphoto.com/id/2254897359/photo/homemade-delicious-chicken-biriyani-served-in-cast-iron-pan.jpg?s=612x612&w=0&k=20&c=siUSibEd2vp-lllh2Wrqvnj9Tdw_qZookCO-2lOE6ak=" alt="Chicken Biryani"></div>
+        <div class="dish-body"><div><span class="dish-category">Indian</span><h3>Chicken Biryani</h3></div><strong>Rs. 1800</strong></div>
+        <button type="button" class="add-cart" data-name="Chicken Biryani" data-price="1800">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="indian">
+        <div class="dish-photo"><img src="https://images.production.immediate.co.uk/volatile/sites/30/2021/02/butter-chicken-ac2ff98.jpg?quality=90&resize=440,400" alt="Butter Chicken"></div>
+        <div class="dish-body"><div><span class="dish-category">Indian</span><h3>Butter Chicken</h3></div><strong>Rs. 1900</strong></div>
+        <button type="button" class="add-cart" data-name="Butter Chicken" data-price="1900">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="snacks">
+        <div class="dish-photo"><img src="https://static.vecteezy.com/system/resources/thumbnails/050/393/583/small/crispy-loaded-french-fries-with-cheese-sauce-and-bacon-photo.jpg" alt="Loaded Fries"></div>
+        <div class="dish-body"><div><span class="dish-category">Snacks</span><h3>Loaded Fries</h3></div><strong>Rs. 950</strong></div>
+        <button type="button" class="add-cart" data-name="Loaded Fries" data-price="950">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="snacks">
+        <div class="dish-photo"><img src="https://media.istockphoto.com/id/1342784185/photo/chicken-popcorn-are-small-slices-of-chicken-that-were-coated-breading-and-deep-fried-closeup.jpg?s=612x612&w=0&k=20&c=0JHVRQ4nfk0QYa8Cz397xyTTgwqT3IWOap7hqKq2iLk=" alt="Crispy Chicken Bites"></div>
+        <div class="dish-body"><div><span class="dish-category">Snacks</span><h3>Crispy Chicken Bites</h3></div><strong>Rs. 1100</strong></div>
+        <button type="button" class="add-cart" data-name="Crispy Chicken Bites" data-price="1100">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="drinks">
+        <div class="dish-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPMGSSHMzTvc-gD7LDBd0HnZNg4TvU3Z4ol2_bMSmVcdRcJOg0L_9z-Qc&s=10" alt="Mocktails"></div>
+        <div class="dish-body"><div><span class="dish-category">Drinks</span><h3>Mocktails</h3></div><strong>Rs. 850</strong></div>
+        <button type="button" class="add-cart" data-name="Mocktails" data-price="850">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="drinks">
+        <div class="dish-photo"><img src="https://static.vecteezy.com/system/resources/thumbnails/071/810/436/small/six-vibrant-fruit-smoothies-in-clear-glasses-showcase-a-variety-of-flavors-including-green-orange-red-purple-and-yellow-fresh-fruits-adorn-the-drinks-invitingly-photo.jpeg" alt="Smoothies"></div>
+        <div class="dish-body"><div><span class="dish-category">Drinks</span><h3>Smoothies</h3></div><strong>Rs. 700</strong></div>
+        <button type="button" class="add-cart" data-name="Smoothies" data-price="700">Add to cart <span>+</span></button>
+      </article>
+      <article class="dish-card" data-category="drinks">
+        <div class="dish-photo"><img src="https://media.istockphoto.com/id/1149236448/photo/fresh-made-cuba-libre.jpg?s=612x612&w=0&k=20&c=HiF-CTY3BwjowrokqYUNOR7j2o3cdNb9FkNgg3cSyXk=" alt="Lime Coke"></div>
+        <div class="dish-body"><div><span class="dish-category">Drinks</span><h3>Lime Coke</h3></div><strong>Rs. 450</strong></div>
+        <button type="button" class="add-cart" data-name="Lime Coke" data-price="450">Add to cart <span>+</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reservation section" id="reservation">
+  <div class="container reservation-grid">
+    <div><p class="kicker">YOUR TABLE AWAITS</p><h2>Make it a <em>night.</em></h2><p>Whether it's a date, birthday, family dinner or just a serious craving — we'll save you a seat.</p></div>
+    <form id="reservationForm" class="booking-form">
+      <div><label for="rName">Name</label><input id="rName" required maxlength="80" autocomplete="name" placeholder="Your name"></div>
+      <div><label for="rGuests">Guests</label><select id="rGuests" required><option value="">Choose</option><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></div>
+      <div><label for="rDate">Date</label><input id="rDate" type="date" required></div>
+      <div><label for="rTime">Time</label><select id="rTime" required><option value="">Choose</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select></div>
+      <div class="full"><label for="rRequest">Special request</label><select id="rRequest"><option>None</option><option>Birthday</option><option>Anniversary</option><option>Window seat</option><option>High chair</option><option>Other</option></select></div>
+      <button class="btn gold full" type="submit">Book my table</button>
+      <p class="form-message full" id="reservationMessage"></p>
+    </form>
+  </div>
+</section>
+
+
+<section class="signin-section section" id="signin">
+  <div class="container signin-container">
+    <div class="signin-info">
+      <p class="kicker">WELCOME BACK</p>
+      <h2>Good food.<br><em>Good times.</em></h2>
+      <p>
+        Sign in to your Mac Me Crazy Diner account to make reservations,
+        manage your orders and enjoy a smoother dining experience.
+      </p>
+
+      <div class="signin-benefits">
+        <div>
+          <span>01</span>
+          <p>Manage your reservations</p>
+        </div>
+        <div>
+          <span>02</span>
+          <p>View your orders</p>
+        </div>
+        <div>
+          <span>03</span>
+          <p>Save your details for faster checkout</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="signin-card">
+      <div id="accountPanel" hidden>
+        <p class="kicker">YOUR ACCOUNT</p>
+        <h3 class="account-title">Welcome back</h3>
+        <p class="account-email" id="accountEmail"></p>
+        <h4>Your reservations</h4>
+        <ul class="account-list" id="myReservations"></ul>
+        <h4>Your orders</h4>
+        <ul class="account-list" id="myOrders"></ul>
+        <button type="button" class="btn gold signin-submit" id="signOutButton">Sign Out</button>
+      </div>
+      <div id="signinPanel">
+      <div class="signin-card-head">
+        <p class="kicker">YOUR ACCOUNT</p>
+        <h3>Sign in</h3>
+        <p>Enter your details to continue.</p>
+      </div>
+
+      <form id="signinForm" class="signin-form">
+        <div>
+          <label for="signinEmail">Email address</label>
+          <input
+            id="signinEmail"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="signinPassword">Password</label>
+          <div class="password-field">
+            <input
+              id="signinPassword"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            >
+            <button type="button" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div class="signin-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe">
+            <span>Remember me</span>
+          </label>
+          <a href="#signin" id="forgotPassword">Forgot password?</a>
+        </div>
+
+        <button class="btn gold signin-submit" type="submit">Sign In</button>
+
+        <p class="signin-message" id="signinMessage"></p>
+
+        <div class="signin-divider">
+          <span>OR</span>
+        </div>
+
+        <p class="create-account">
+          Don't have an account?
+          <a href="#signin" id="createAccountLink">Create an account</a>
+        </p>
+      </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact section container" id="contact">
+  <div class="contact-title"><p class="kicker">COME SAY HELLO</p><h2>Let's <em>talk.</em></h2></div>
+  <div class="contact-info">
+    <div><span>ADDRESS</span><p>Colombo 07, Sri Lanka</p></div>
+    <div><span>PHONE</span><p>+94 11 234 5678</p></div>
+    <div><span>EMAIL</span><p>info@macme.com</p></div>
+    <div><span>HOURS</span><p>Mon–Sun · Lunch 11:30 AM–3:00 PM · Dinner 6:00–10:30 PM</p></div>
+  </div>
+  <form id="contactForm" class="message-form"><input id="cName" required maxlength="80" autocomplete="name" placeholder="Your name"><input id="cEmail" type="email" required maxlength="120" placeholder="Your email"><textarea id="cMessage" required maxlength="2000" placeholder="Your message"></textarea><button class="btn dark" type="submit">Send message →</button></form>
+</section>
+</main>
+
+<footer><div class="footer-brand"><span>MAC ME</span><b>CRAZY</b><small>DINER</small></div><p>© 2026 Mac Me Crazy Diner. Good food, good people.</p><div><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">WhatsApp</a></div></footer>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-top"><div><p class="kicker">YOUR ORDER</p><h2>Cart</h2></div><button type="button" id="cartClose" aria-label="Close cart">×</button></div>
+  <div id="cartItems" class="cart-items"><p class="empty">Your cart is empty.</p></div>
+  <div class="cart-summary"><span>Total</span><strong id="cartTotal">Rs. 0</strong></div>
+  <form id="checkoutForm" class="checkout-form">
+    <input id="oName" required maxlength="80" placeholder="Your name" aria-label="Your name" autocomplete="name">
+    <input id="oPhone" type="tel" required maxlength="20" pattern="[0-9+ ()\-]{9,20}" title="Enter a valid phone number" placeholder="Phone number" aria-label="Phone number" autocomplete="tel">
+    <p class="checkout-note">Pickup order. Pay at the counter.</p>
+    <button type="submit" class="btn gold checkout" id="checkout">Place order</button>
+    <p class="checkout-message" id="checkoutMessage" role="status"></p>
+  </form>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
