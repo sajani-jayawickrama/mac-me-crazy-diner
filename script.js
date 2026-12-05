@@ -350,7 +350,9 @@ onSubmit($("#checkoutForm"), async () => {
         await save("orders", { name, phone, items: sent, total: cartTotal(), status: "pending" });
         // Remove only what was ordered, in case more was added while sending
         sent.forEach((i) => changeQty(i.name, -i.qty));
-        setMessage(message, "checkout-message", `Thanks ${name}! Your order has been received.`);
+                const summary = sent.map((i) => `${i.qty} × ${i.name}`).join(", ");
+        const paid = sent.reduce((sum, i) => sum + i.price * i.qty, 0);
+        setMessage(message, "checkout-message", `Thanks ${name}! Your order has been received: ${summary}. Total to pay at the counter: ${rupees(paid)}.`);
     } catch (error) {
         console.error("Order error:", error);
         setMessage(message, "checkout-message", explain(error), "error");
